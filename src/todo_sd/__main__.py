@@ -4,7 +4,6 @@ from todo_sd.services.project_service import ToDoList
 from todo_sd.services.task_service import TaskService
 from todo_sd.utils.exceptions import ValidationError, NotFoundError
 
-# Ensure correct path for imports when running "python -m todo_sd"
 sys.path.append(os.path.dirname(os.path.dirname(__file__)))
 
 
