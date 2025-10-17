@@ -1,8 +1,15 @@
+import sys, os
+from datetime import datetime
 from todo_sd.services.project_service import ToDoList
 from todo_sd.services.task_service import TaskService
-from datetime import datetime
+from todo_sd.utils.exceptions import ValidationError, NotFoundError
+
+# Ensure correct path for imports when running "python -m todo_sd"
+sys.path.append(os.path.dirname(os.path.dirname(__file__)))
+
 
 def manage_tasks(project):
+    """CLI for managing tasks within a project."""
     task_service = TaskService(project)
     while True:
         print(f"\n--- Manage Tasks for Project: {project.name} ---")
@@ -65,11 +72,16 @@ def manage_tasks(project):
             elif choice == "0":
                 break
 
+        except ValidationError as e:
+            print("⚠️ Validation error:", e)
+        except NotFoundError as e:
+            print("🚫 Not found:", e)
         except Exception as e:
-            print("❌", e)
+            print("❌ Unexpected error:", e)
 
 
 def main():
+    """Main menu for managing projects."""
     todo = ToDoList()
 
     while True:
@@ -113,8 +125,12 @@ def main():
             elif choice == "0":
                 break
 
+        except ValidationError as e:
+            print("⚠️ Validation error:", e)
+        except NotFoundError as e:
+            print("🚫 Not found:", e)
         except Exception as e:
-            print("❌", e)
+            print("❌ Unexpected error:", e)
 
 
 if __name__ == "__main__":
