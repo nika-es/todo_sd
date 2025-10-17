@@ -1,4 +1,7 @@
 from datetime import datetime
+from todo_sd.utils.validators import validate_length
+from todo_sd.utils.exceptions import ValidationError
+
 
 class Task:
     VALID_STATUSES = {"todo", "doing", "done"}
@@ -12,16 +15,20 @@ class Task:
         self.validate()
 
     def validate(self):
-        if len(self.title) > 30:
-            raise ValueError("Title cannot exceed 30 characters.")
-        if len(self.description) > 150:
-            raise ValueError("Description cannot exceed 150 characters.")
+        """Ensure title, description, status, and deadline are valid."""
+        try:
+            validate_length("Title", self.title, 30)
+            validate_length("Description", self.description, 150)
+        except ValueError as e:
+            raise ValidationError(str(e))
+
         if self.status not in self.VALID_STATUSES:
-            raise ValueError(f"Status must be one of {self.VALID_STATUSES}.")
+            raise ValidationError(f"Status must be one of {self.VALID_STATUSES}.")
         if self.deadline and not isinstance(self.deadline, datetime):
-            raise ValueError("Deadline must be a datetime object.")
+            raise ValidationError("Deadline must be a datetime object.")
 
     def update(self, **kwargs):
+        """Update task fields and revalidate."""
         for key, value in kwargs.items():
             setattr(self, key, value)
         self.validate()
