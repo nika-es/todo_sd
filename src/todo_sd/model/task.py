@@ -1,4 +1,3 @@
-
 from datetime import datetime
 
 class Task:
@@ -9,7 +8,7 @@ class Task:
         self.title = title
         self.description = description
         self.status = status
-        self.deadline = deadline  
+        self.deadline = deadline
         self.validate()
 
     def validate(self):

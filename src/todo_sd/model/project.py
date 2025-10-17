@@ -5,7 +5,7 @@ class Project:
         self.id = id
         self.name = name
         self.description = description
-        self.tasks = []  
+        self.tasks = []
         self.validate()
 
     def validate(self):

@@ -1,6 +1,6 @@
 from todo_sd.services.project_service import ToDoList
 from todo_sd.services.task_service import TaskService
-
+from datetime import datetime
 
 def manage_tasks(project):
     task_service = TaskService(project)
@@ -44,7 +44,6 @@ def manage_tasks(project):
                 if new_desc:
                     updates["description"] = new_desc
                 if new_deadline:
-                    from datetime import datetime
                     updates["deadline"] = datetime.strptime(new_deadline, "%Y-%m-%d")
                 if new_status:
                     updates["status"] = new_status

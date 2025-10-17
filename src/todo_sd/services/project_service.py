@@ -1,6 +1,6 @@
 import os
 from dotenv import load_dotenv
-from src.models.project import Project
+from todo_sd.model.project import Project  
 
 load_dotenv()
 MAX_PROJECTS = int(os.getenv("MAX_NUMBER_OF_PROJECT", 10))
