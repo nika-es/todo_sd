@@ -1,32 +1,22 @@
-import os
-from dotenv import load_dotenv
 from app.models.project import Project
+from app.repositories.project_repository import ProjectRepository
+from app.db.session import get_session
 
 
-load_dotenv()
-MAX_PROJECTS = int(os.getenv("MAX_NUMBER_OF_PROJECT", 10))
-
-class ToDoList:
+class ProjectService:
     def __init__(self):
-        self.projects = []
-        self.next_id = 1
+        self.session = get_session()
+        self.repository = ProjectRepository(self.session)
 
-    def create_project(self, name, description=""):
-        if len(self.projects) >= MAX_PROJECTS:
-            raise ValueError("Maximum number of projects reached.")
-        if any(p.name == name for p in self.projects):
-            raise ValueError("Duplicate project name.")
-        project = Project(self.next_id, name, description)
-        self.projects.append(project)
-        self.next_id += 1
-        return project
-
-    def delete_project(self, project_id):
-        for p in self.projects:
-            if p.id == project_id:
-                self.projects.remove(p)
-                return
-        raise ValueError("Project not found.")
+    def create_project(self, name: str, description: str = ""):
+        project = Project(name=name, description=description)
+        return self.repository.create(project)
 
     def list_projects(self):
-        return self.projects
+        return self.repository.list()
+
+    def get_project(self, project_id: int):
+        return self.repository.get(project_id)
+
+    def delete_project(self, project_id: int):
+        return self.repository.delete(project_id)
