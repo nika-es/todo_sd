@@ -1,7 +1,8 @@
 from datetime import datetime
 from dotenv import load_dotenv
 import os
-from todo_sd.model.task import Task  
+from app.models.project import Project
+ 
 
 load_dotenv()
 MAX_TASKS = int(os.getenv("MAX_NUMBER_OF_TASK", 50))
